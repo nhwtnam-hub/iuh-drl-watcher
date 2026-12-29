@@ -1,0 +1,11 @@
+name = "iuh-drl-watcher"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+# Chạy mỗi 10 phút (< 24 phút timeout PHP) để giữ phiên sống bền + canh 24/7
+crons = ["*/10 * * * *"]
+
+[[kv_namespaces]]
+binding = "DRL_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

@@ -2,59 +2,83 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <title>IUH ĐRL Sync</title>
+  <title>IUH ĐRL Sync v2</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; width: 340px; margin: 0; padding: 14px; background: #0f172a; color: #f1f5f9; }
-    h1 { font-size: 15px; margin: 0 0 10px; color: #38bdf8; }
-    label { display: block; font-size: 12px; color: #94a3b8; margin: 8px 0 3px; }
+    body { font-family: system-ui, -apple-system, sans-serif; width: 350px; margin: 0; padding: 14px; background: #0f172a; color: #f1f5f9; }
+    .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    h1 { font-size: 15px; margin: 0; color: #38bdf8; }
+    .ver { font-size: 11px; color: #22c55e; background: #052e16; padding: 2px 7px; border-radius: 99px; font-weight: 600; }
+    .section { border-top: 1px solid #1e293b; margin-top: 10px; padding-top: 8px; }
+    .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: #38bdf8; margin-bottom: 4px; font-weight: 700; }
+    label { display: block; font-size: 12px; color: #94a3b8; margin: 6px 0 3px; }
     input, select { width: 100%; box-sizing: border-box; padding: 7px 9px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 12px; }
-    .row { display: flex; gap: 8px; margin-top: 10px; }
-    button { flex: 1; padding: 9px 10px; border: none; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer; }
+    .chk { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: #cbd5e1; cursor: pointer; font-size: 12px; }
+    .chk input { width: auto; }
+    .row { display: flex; gap: 7px; margin-top: 10px; }
+    button { flex: 1; padding: 8px 9px; border: none; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer; }
     .btn-primary { background: #22c55e; color: #052e16; }
     .btn-secondary { background: #3b82f6; color: #ffffff; }
     .btn-muted { background: #334155; color: #e2e8f0; }
     button:hover { opacity: 0.92; }
-    #status { margin-top: 10px; padding: 8px; border-radius: 6px; background: #1e293b; font-size: 12px; line-height: 1.45; min-height: 36px; white-space: pre-wrap; }
+    #status { margin-top: 10px; padding: 9px; border-radius: 6px; background: #1e293b; font-size: 11.5px; line-height: 1.5; min-height: 40px; white-space: pre-wrap; border: 1px solid #334155; }
     .hint { font-size: 11px; color: #64748b; margin-top: 8px; line-height: 1.4; }
   </style>
 </head>
 <body>
-  <h1>🎯 IUH ĐRL Sync (Không cần F12)</h1>
+  <div class="head">
+    <h1>🎯 IUH ĐRL Sync</h1>
+    <span class="ver">v2.0</span>
+  </div>
 
-  <label for="webhookUrl">Discord Webhook URL (kênh #canh-slot-drl)</label>
-  <input id="webhookUrl" type="password" placeholder="https://discord.com/api/webhooks/..." />
+  <div class="section-title">Chế độ nhóm 24/7 (Cloudflare Worker / VPS)</div>
+  <label for="webAppUrl">Cloudflare Worker URL (để trống nếu dùng Discord trực tiếp)</label>
+  <input id="webAppUrl" type="text" placeholder="https://iuh-drl-watcher.<ten>.workers.dev" />
 
-  <label for="intervalMin">Tự kiểm tra trên Chrome mỗi:</label>
-  <select id="intervalMin">
-    <option value="0">Tắt canh trên Chrome (chỉ đồng bộ lên Cloud)</option>
-    <option value="15">15 phút / lần (giữ phiên PHP bền nhất)</option>
-    <option value="30">30 phút / lần (khuyên dùng)</option>
-    <option value="60">1 tiếng / lần</option>
-  </select>
+  <div class="row" style="margin-top:0;">
+    <div style="flex:1;">
+      <label for="syncSecret">Mã nhóm (GROUP_KEY)</label>
+      <input id="syncSecret" type="password" placeholder="Mật khẩu nhóm" />
+    </div>
+    <div style="flex:1;">
+      <label for="contributor">Tên của bạn</label>
+      <input id="contributor" type="text" placeholder="vd: Nam" />
+    </div>
+  </div>
 
-  <label style="display:flex;align-items:center;gap:6px;margin-top:8px;color:#cbd5e1;cursor:pointer;">
-    <input id="notifyNoChange" type="checkbox" style="width:auto;" />
-    <span>Vẫn báo Discord mỗi lần quét dù không có gì mới</span>
-  </label>
+  <div class="section">
+    <div class="section-title">Chế độ cá nhân (bắn thẳng Discord)</div>
+    <label for="webhookUrl">Discord Webhook URL (kênh #canh-slot-drl)</label>
+    <input id="webhookUrl" type="password" placeholder="https://discord.com/api/webhooks/..." />
+  </div>
 
-  <label for="webAppUrl">Google Apps Script Web App URL (tùy chọn 24/7)</label>
-  <input id="webAppUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+  <div class="section">
+    <label for="intervalMin">Tự kiểm tra trên Chrome mỗi:</label>
+    <select id="intervalMin">
+      <option value="15">15 phút / lần (giữ phiên PHP bền nhất)</option>
+      <option value="30">30 phút / lần</option>
+      <option value="60">1 tiếng / lần</option>
+      <option value="0">Tắt canh trên Chrome (chỉ đồng bộ lên Cloud)</option>
+    </select>
 
-  <label for="syncSecret">Mã SYNC_SECRET (tùy chọn 24/7)</label>
-  <input id="syncSecret" type="password" placeholder="Lấy từ menu Xem mã đồng bộ 1-click" />
+    <label class="chk">
+      <input id="notifyNoChange" type="checkbox" />
+      <span>Vẫn báo Discord mỗi lần quét dù không có gì mới</span>
+    </label>
+  </div>
 
   <div class="row">
     <button id="btnSave" class="btn-muted">💾 Lưu</button>
+    <button id="btnTestDiscord" class="btn-muted">🔔 Test</button>
     <button id="btnCheckNow" class="btn-secondary">▶️ Quét ngay</button>
   </div>
   <div class="row">
     <button id="btnSyncCloud" class="btn-primary">🔄 Đồng bộ phiên lên Cloud (1 click)</button>
   </div>
 
-  <div id="status">Sẵn sàng. Hãy đăng nhập doantn.iuh.edu.vn rồi bấm "Quét ngay" hoặc "Đồng bộ phiên lên Cloud".</div>
+  <div id="status">Đang tải trạng thái...</div>
   <div class="hint">
-    • Tự lấy cookie phiên <code>doantn.iuh.edu.vn</code> từ Chrome của bạn sau khi bạn tự nhập CAPTCHA.<br/>
-    • Chỉ canh duy nhất bảng <b>Đăng ký tham gia</b>.
+    • Có Worker URL: tự động lọc trùng cho cả nhóm & đồng bộ 1-click lên Cloud 24/7.<br/>
+    • Không có Worker URL: tự quét và báo thẳng Discord Webhook của riêng bạn.
   </div>
   <script src="popup.js"></script>
 </body>
