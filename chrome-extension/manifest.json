@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "IUH ĐRL Sync (1-Click Cookie & Watcher)",
+  "version": "1.0.0",
+  "description": "Đồng bộ phiên doantn.iuh.edu.vn lên Google Apps Script bằng 1 click (không cần mở F12) hoặc canh trực tiếp bảng Đăng ký tham gia.",
+  "permissions": ["cookies", "storage", "alarms"],
+  "host_permissions": [
+    "https://doantn.iuh.edu.vn/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*",
+    "https://discord.com/api/webhooks/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "IUH ĐRL Sync"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

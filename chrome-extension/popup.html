@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>IUH ĐRL Sync</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; width: 340px; margin: 0; padding: 14px; background: #0f172a; color: #f1f5f9; }
+    h1 { font-size: 15px; margin: 0 0 10px; color: #38bdf8; }
+    label { display: block; font-size: 12px; color: #94a3b8; margin: 8px 0 3px; }
+    input, select { width: 100%; box-sizing: border-box; padding: 7px 9px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 12px; }
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    button { flex: 1; padding: 9px 10px; border: none; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer; }
+    .btn-primary { background: #22c55e; color: #052e16; }
+    .btn-secondary { background: #3b82f6; color: #ffffff; }
+    .btn-muted { background: #334155; color: #e2e8f0; }
+    button:hover { opacity: 0.92; }
+    #status { margin-top: 10px; padding: 8px; border-radius: 6px; background: #1e293b; font-size: 12px; line-height: 1.45; min-height: 36px; white-space: pre-wrap; }
+    .hint { font-size: 11px; color: #64748b; margin-top: 8px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h1>🎯 IUH ĐRL Sync (Không cần F12)</h1>
+
+  <label for="webhookUrl">Discord Webhook URL (kênh #canh-slot-drl)</label>
+  <input id="webhookUrl" type="password" placeholder="https://discord.com/api/webhooks/..." />
+
+  <label for="intervalMin">Tự kiểm tra trên Chrome mỗi:</label>
+  <select id="intervalMin">
+    <option value="0">Tắt canh trên Chrome (chỉ đồng bộ lên Cloud)</option>
+    <option value="15">15 phút / lần (giữ phiên PHP bền nhất)</option>
+    <option value="30">30 phút / lần (khuyên dùng)</option>
+    <option value="60">1 tiếng / lần</option>
+  </select>
+
+  <label style="display:flex;align-items:center;gap:6px;margin-top:8px;color:#cbd5e1;cursor:pointer;">
+    <input id="notifyNoChange" type="checkbox" style="width:auto;" />
+    <span>Vẫn báo Discord mỗi lần quét dù không có gì mới</span>
+  </label>
+
+  <label for="webAppUrl">Google Apps Script Web App URL (tùy chọn 24/7)</label>
+  <input id="webAppUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+
+  <label for="syncSecret">Mã SYNC_SECRET (tùy chọn 24/7)</label>
+  <input id="syncSecret" type="password" placeholder="Lấy từ menu Xem mã đồng bộ 1-click" />
+
+  <div class="row">
+    <button id="btnSave" class="btn-muted">💾 Lưu</button>
+    <button id="btnCheckNow" class="btn-secondary">▶️ Quét ngay</button>
+  </div>
+  <div class="row">
+    <button id="btnSyncCloud" class="btn-primary">🔄 Đồng bộ phiên lên Cloud (1 click)</button>
+  </div>
+
+  <div id="status">Sẵn sàng. Hãy đăng nhập doantn.iuh.edu.vn rồi bấm "Quét ngay" hoặc "Đồng bộ phiên lên Cloud".</div>
+  <div class="hint">
+    • Tự lấy cookie phiên <code>doantn.iuh.edu.vn</code> từ Chrome của bạn sau khi bạn tự nhập CAPTCHA.<br/>
+    • Chỉ canh duy nhất bảng <b>Đăng ký tham gia</b>.
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
